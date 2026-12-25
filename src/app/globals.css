@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Dark Obsidian Theme (Default) */
+:root,
+html.dark {
+  --bg-page: #050505;
+  --bg-surface: #0b0b0e;
+  --bg-surface-hover: #111116;
+  --bg-surface-alt: #09090b;
+  --bg-elevated: #141418;
+  --bg-nav: rgba(5, 5, 5, 0.85);
+  --bg-badge: rgba(255, 255, 255, 0.04);
+  --bg-modal-overlay: rgba(0, 0, 0, 0.80);
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #71717a;
+  --text-dim: #52525b;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-mid: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --btn-bg: #ffffff;
+  --btn-text: #050505;
+  --btn-hover: #e4e4e7;
+  --spotlight: rgba(255, 255, 255, 0.095);
+  --outline-stroke: rgba(255, 255, 255, 0.56);
+  --hero-halo: rgba(255, 255, 255, 0.075);
+  --fade-edge: #050505;
+  --selection-bg: #ffffff;
+  --selection-text: #050505;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --heat-0: rgba(255, 255, 255, 0.055);
+  --heat-1: rgba(255, 255, 255, 0.22);
+  --heat-2: rgba(255, 255, 255, 0.44);
+  --heat-3: rgba(255, 255, 255, 0.72);
+  --heat-4: #ffffff;
+  color-scheme: dark;
+}
+
+/* Crisp Studio Alabaster Light Theme */
+html.light {
+  --bg-page: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f4f4f5;
+  --bg-surface-alt: #f4f4f5;
+  --bg-elevated: #ececef;
+  --bg-nav: rgba(250, 250, 250, 0.86);
+  --bg-badge: rgba(9, 9, 11, 0.045);
+  --bg-modal-overlay: rgba(244, 244, 245, 0.82);
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --text-dim: #71717a;
+  --border-hairline: rgba(9, 9, 11, 0.10);
+  --border-mid: rgba(9, 9, 11, 0.16);
+  --border-strong: rgba(9, 9, 11, 0.34);
+  --btn-bg: #09090b;
+  --btn-text: #fafafa;
+  --btn-hover: #27272a;
+  --spotlight: rgba(9, 9, 11, 0.055);
+  --outline-stroke: rgba(9, 9, 11, 0.44);
+  --hero-halo: rgba(9, 9, 11, 0.05);
+  --fade-edge: #fafafa;
+  --selection-bg: #09090b;
+  --selection-text: #fafafa;
+  --scrollbar-thumb: rgba(9, 9, 11, 0.22);
+  --heat-0: rgba(9, 9, 11, 0.06);
+  --heat-1: rgba(9, 9, 11, 0.22);
+  --heat-2: rgba(9, 9, 11, 0.44);
+  --heat-3: rgba(9, 9, 11, 0.72);
+  --heat-4: #09090b;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), "Space Grotesk", ui-sans-serif, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Hollow editorial outline stroke matching reference video */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--outline-stroke);
+  paint-order: stroke fill;
+}
+
+/* Infinite marquee forward & reverse */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover,
+.animate-marquee-slow:hover,
+.animate-marquee-reverse:hover,
+.marquee-pause-group:hover .animate-marquee,
+.marquee-pause-group:hover .animate-marquee-slow,
+.marquee-pause-group:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Mouse-tracking radial spotlight surface */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight),
+    transparent 60%
+  );
+  z-index: 1;
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* Theme-aware scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor select {
+    cursor: none;
+  }
+}
+
+/* Subtle studio film-grain overlay for tactile depth on dark & light modes */
+.studio-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
