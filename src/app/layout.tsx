@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,7 +23,14 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Muh. Maulana Abrar — Mahasiswa Teknik Informatika FIKOM UMI",
   description:
     "Portofolio pribadi Muh. Maulana Abrar, mahasiswa Teknik Informatika FIKOM UMI Makassar. Menampilkan ReWear UMI, Sistem Antrean Klinik (Java Swing & MySQL), sertifikat, dan aktivitas GitHub live.",
@@ -33,7 +40,29 @@ export const metadata: Metadata = {
       "Portofolio pribadi Muh. Maulana Abrar: karya web, aplikasi desktop Java & MySQL, sertifikat resmi, dan aktivitas GitHub langsung.",
     type: "website",
     locale: "id_ID",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Muh. Maulana Abrar — Portofolio Teknik Informatika FIKOM UMI",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muh. Maulana Abrar — Mahasiswa Teknik Informatika FIKOM UMI",
+    description:
+      "Portofolio pribadi Muh. Maulana Abrar: karya web, aplikasi desktop Java & MySQL, sertifikat resmi, dan aktivitas GitHub langsung.",
+    images: ["/og-image.png"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+  ],
 };
 
 export default function RootLayout({
