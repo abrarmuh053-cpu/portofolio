@@ -98,7 +98,7 @@ export const PROFILE = {
   },
   socials: [
     { label: "GitHub", href: "https://github.com/abrarmuh053-cpu", handle: "@abrarmuh053-cpu" },
-    { label: "LinkedIn", href: "https://linkedin.com", handle: "in/muhabrar" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/muh-abrar-77a672458/", handle: "in/muh-abrar-77a672458" },
     { label: "Instagram", href: "https://instagram.com/mhmmadabrar13", handle: "@mhmmadabrar13" },
     { label: "WhatsApp", href: "https://wa.me/6282315969987", handle: "+62 823-1596-9987" },
     { label: "Email", href: "mailto:abrarmuh053@gmail.com", handle: "abrarmuh053@gmail.com" },
