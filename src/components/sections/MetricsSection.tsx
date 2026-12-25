@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import {
   MaskedHeadline,
   OdometerText,
@@ -11,30 +12,58 @@ import {
 } from "@/components/ui/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGithubStats } from "@/hooks/useGithubStats";
-import { METRICS_COPY } from "@/data/portfolio";
+import {
+  CERTIFICATES,
+  METRICS_COPY,
+  PROFILE,
+  PROJECTS,
+} from "@/data/portfolio";
 
 export default function MetricsSection() {
   const { lang } = useLanguage();
   const github = useGithubStats();
 
-  const kpis = METRICS_COPY.kpis.map((kpi, idx) => {
-    if (idx === 0 && github) {
-      return {
-        ...kpi,
-        value: github.total,
-        suffix: "",
-        label: { id: "Kontribusi GitHub (1 Thn)", en: "GitHub Contributions (1y)" },
-      };
-    }
-    return kpi;
-  });
+  const kpis = [
+    {
+      value: github ? String(github.publicRepos) : "—",
+      label: { id: "Repo Publik GitHub", en: "Public GitHub Repos" },
+    },
+    {
+      value: github ? String(github.total) : "—",
+      label: { id: "Kontribusi (1 Thn)", en: "Contributions (1y)" },
+    },
+    {
+      value: String(PROJECTS.length),
+      label: { id: "Karya Terdokumentasi", en: "Documented Works" },
+    },
+    {
+      value: String(CERTIFICATES.length),
+      label: { id: "Sertifikat Resmi", en: "Verified Certificates" },
+    },
+  ];
 
-  const reachRows = METRICS_COPY.reachCard.rows.map((r) => {
-    if (r.label.en === "GitHub Repositories" && github) {
-      return { ...r, value: String(github.publicRepos) };
-    }
-    return r;
-  });
+  const liveStats = [
+    {
+      label: { id: "Kontribusi 1 Thn", en: "1y Contributions" },
+      value: github ? String(github.total) : "—",
+    },
+    {
+      label: { id: "Streak Terpanjang", en: "Longest Streak" },
+      value: github
+        ? `${github.longestStreak} ${lang === "id" ? "hr" : "d"}`
+        : "—",
+    },
+    {
+      label: { id: "Streak Saat Ini", en: "Current Streak" },
+      value: github
+        ? `${github.currentStreak} ${lang === "id" ? "hr" : "d"}`
+        : "—",
+    },
+    {
+      label: { id: "Pengikut", en: "Followers" },
+      value: github ? String(github.followers) : "—",
+    },
+  ];
 
   return (
     <section
@@ -44,12 +73,12 @@ export default function MetricsSection() {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12">
           <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-            06 / {METRICS_COPY.eyebrow[lang]}
+            05 / {METRICS_COPY.eyebrow[lang]}
           </RevealEyebrow>
           <h2 className="font-display mt-3 text-4xl font-bold tracking-tight md:text-5xl">
             <MaskedHeadline lines={[METRICS_COPY.headline[lang]]} />
           </h2>
-          <RevealText className="mt-3 max-w-xl text-sm text-[var(--text-muted)]">
+          <RevealText className="mt-3 max-w-2xl text-sm text-[var(--text-muted)]">
             {METRICS_COPY.subtitle[lang]}
           </RevealText>
         </div>
@@ -66,9 +95,7 @@ export default function MetricsSection() {
               <SpotlightCard className="h-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--border-strong)]">
                 <div className="relative z-10">
                   <p className="font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
-                    <OdometerText
-                      value={`${kpi.prefix ?? ""}${kpi.value}${kpi.suffix ?? ""}`}
-                    />
+                    <OdometerText value={kpi.value} />
                   </p>
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                     {kpi.label[lang]}
@@ -82,27 +109,47 @@ export default function MetricsSection() {
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
           <SpotlightCard className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--border-strong)] lg:col-span-7">
             <div className="relative z-10 flex h-full flex-col justify-between">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
-                  {METRICS_COPY.hoursCard.label[lang]}
+                  {lang === "id"
+                    ? `AKTIVITAS GITHUB LIVE (@${PROFILE.githubUsername})`
+                    : `LIVE GITHUB ACTIVITY (@${PROFILE.githubUsername})`}
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase text-[var(--text-secondary)]">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--text-primary)]" />
-                  LIVE
-                </span>
+                <a
+                  href={github?.profileUrl || `https://github.com/${PROFILE.githubUsername}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      github
+                        ? "animate-pulse bg-[var(--text-primary)]"
+                        : "bg-[var(--text-muted)]"
+                    }`}
+                  />
+                  {github ? "LIVE" : lang === "id" ? "MEMUAT" : "LOADING"}
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
               </div>
 
-              <div className="mt-8 flex items-baseline gap-3">
-                <span className="font-display text-5xl font-bold tracking-tight text-[var(--text-primary)] md:text-6xl">
-                  <OdometerText value={METRICS_COPY.hoursCard.value} />
-                </span>
-                <span className="font-mono text-sm uppercase text-[var(--text-muted)]">
-                  {METRICS_COPY.hoursCard.unit[lang]}
-                </span>
+              <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
+                {liveStats.map((item) => (
+                  <div key={item.label.en}>
+                    <p className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
+                      <OdometerText value={item.value} />
+                    </p>
+                    <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      {item.label[lang]}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              <p className="mt-4 text-xs text-[var(--text-muted)]">
-                {METRICS_COPY.hoursCard.note[lang]}
+              <p className="mt-6 text-xs text-[var(--text-muted)]">
+                {lang === "id"
+                  ? "Sinkron otomatis dari GitHub API & kalender kontribusi publik."
+                  : "Synced automatically from the GitHub API & public contribution calendar."}
               </p>
             </div>
           </SpotlightCard>
@@ -110,17 +157,19 @@ export default function MetricsSection() {
           <SpotlightCard className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--border-strong)] lg:col-span-5">
             <div className="relative z-10">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
-                {METRICS_COPY.reachCard.label[lang]}
+                {METRICS_COPY.academicCard.label[lang]}
               </p>
-              <div className="mt-6 divide-y divide-[var(--border-hairline)]">
-                {reachRows.map((r) => (
+              <div className="mt-5 divide-y divide-[var(--border-hairline)]">
+                {METRICS_COPY.academicCard.rows.map((r) => (
                   <div
                     key={r.label.en}
-                    className="flex items-center justify-between py-3.5"
+                    className="flex items-center justify-between gap-4 py-3.5"
                   >
-                    <span className="text-sm text-[var(--text-muted)]">{r.label[lang]}</span>
-                    <span className="font-mono text-base font-semibold text-[var(--text-primary)]">
-                      <OdometerText value={r.value} />
+                    <span className="text-sm text-[var(--text-muted)]">
+                      {r.label[lang]}
+                    </span>
+                    <span className="text-right font-mono text-sm font-semibold text-[var(--text-primary)]">
+                      {typeof r.value === "string" ? r.value : r.value[lang]}
                     </span>
                   </div>
                 ))}

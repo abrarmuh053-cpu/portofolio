@@ -24,7 +24,7 @@ export default function ProcessFaqSection() {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12">
           <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-            {lang === "id" ? "04 / ALUR KERJA" : "04 / PROCESS"}
+            {lang === "id" ? "03 / ALUR KERJA" : "03 / PROCESS"}
           </RevealEyebrow>
           <h2 className="font-display mt-3 text-4xl font-bold leading-[1.06] tracking-tight md:text-5xl">
             <MaskedHeadline
@@ -80,8 +80,8 @@ export default function ProcessFaqSection() {
             </h3>
             <RevealText className="mt-3 text-sm text-[var(--text-muted)]">
               {lang === "id"
-                ? "Jawaban singkat mengenai fokus belajar, proses kolaborasi, dan kustomisasi portofolio ini."
-                : "Quick answers on my learning focus, collaboration process, and customizing this portfolio."}
+                ? "Jawaban singkat mengenai latar belakang, teknologi utama, dan cara berkolaborasi."
+                : "Quick answers on my background, core stack, and how to collaborate."}
             </RevealText>
           </div>
 

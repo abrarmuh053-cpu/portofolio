@@ -11,10 +11,12 @@ import {
   SpotlightCard,
 } from "@/components/ui/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
-import { ABOUT_COPY, TECH_STACK } from "@/data/portfolio";
+import { useGithubStats } from "@/hooks/useGithubStats";
+import { ABOUT_COPY, PROJECTS, TECH_STACK } from "@/data/portfolio";
 
 export default function AboutSection() {
   const { lang } = useLanguage();
+  const github = useGithubStats();
   const row1 = [...TECH_STACK, ...TECH_STACK];
   const row2 = [...TECH_STACK].reverse().concat([...TECH_STACK].reverse());
 
@@ -27,14 +29,14 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-              05 / {ABOUT_COPY.eyebrow[lang]}
+              04 / {ABOUT_COPY.eyebrow[lang]}
             </RevealEyebrow>
             <h2 className="font-display mt-3 text-4xl font-bold leading-[1.06] tracking-tight md:text-5xl">
               <MaskedHeadline
                 lines={
                   lang === "id"
-                    ? ["Mahasiswa IT yang juga", "membangun produk nyata."]
-                    : ["An IT student who also", "builds real products."]
+                    ? ["Mahasiswa IT yang belajar", "lewat proyek nyata."]
+                    : ["An IT student learning", "through real builds."]
                 }
                 mutedLineIndex={1}
               />
@@ -45,21 +47,21 @@ export default function AboutSection() {
                 <>
                   <ScrollScrubParagraph
                     segments={[
-                      { text: "Berawal dari rasa penasaran bagaimana kode bisa berubah menjadi" },
-                      { text: "visual yang hidup di layar,", highlight: true },
-                      { text: "saya menghabiskan masa kuliah untuk belajar langsung lewat" },
-                      { text: "proyek nyata", highlight: true },
-                      { text: "— dari dashboard manajemen tugas hingga" },
-                      { text: "eksperimen partikel 3D.", highlight: true },
+                      { text: "Sebagai mahasiswa Teknik Informatika di FIKOM UMI Makassar, saya belajar langsung dengan membangun" },
+                      { text: "aplikasi yang benar-benar dipakai", highlight: true },
+                      { text: "— mulai dari marketplace kampus" },
+                      { text: "ReWear UMI", highlight: true },
+                      { text: "hingga sistem desktop" },
+                      { text: "Java Swing & MySQL.", highlight: true },
                     ]}
                   />
                   <ScrollScrubParagraph
                     segments={[
                       { text: "Fokus saya sederhana: menulis" },
                       { text: "kode yang rapi,", highlight: true },
-                      { text: "menjaga pengalaman pengguna tetap" },
-                      { text: "cepat di perangkat apa pun,", highlight: true },
-                      { text: "dan terus mengeksplorasi teknologi web modern setiap minggu." },
+                      { text: "merancang antarmuka yang" },
+                      { text: "jelas dan responsif,", highlight: true },
+                      { text: "serta terus mengasah pemahaman software engineering di setiap proyek baru." },
                     ]}
                   />
                 </>
@@ -67,21 +69,21 @@ export default function AboutSection() {
                 <>
                   <ScrollScrubParagraph
                     segments={[
-                      { text: "Starting from curiosity about how code turns into" },
-                      { text: "living visuals on screen,", highlight: true },
-                      { text: "I spend university years learning through" },
-                      { text: "real builds", highlight: true },
-                      { text: "— from student dashboards to" },
-                      { text: "3D particle experiments.", highlight: true },
+                      { text: "As an Informatics student at FIKOM UMI Makassar, I learn by shipping" },
+                      { text: "real, working software", highlight: true },
+                      { text: "— from the campus marketplace" },
+                      { text: "ReWear UMI", highlight: true },
+                      { text: "to desktop systems built with" },
+                      { text: "Java Swing & MySQL.", highlight: true },
                     ]}
                   />
                   <ScrollScrubParagraph
                     segments={[
                       { text: "My focus stays simple: write" },
                       { text: "clean code,", highlight: true },
-                      { text: "keep experiences" },
-                      { text: "fast on every device,", highlight: true },
-                      { text: "and ship a little better every week." },
+                      { text: "design interfaces that feel" },
+                      { text: "clear and responsive,", highlight: true },
+                      { text: "and grow my engineering fundamentals with every new build." },
                     ]}
                   />
                 </>
@@ -91,23 +93,23 @@ export default function AboutSection() {
             <div className="mt-10 grid grid-cols-3 gap-6 border-t border-[var(--border-hairline)] pt-7">
               <div>
                 <p className="font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
-                  <OdometerText value="12+" />
+                  <OdometerText value={String(PROJECTS.length)} />
                 </p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  {lang === "id" ? "Proyek" : "Projects"}
+                  {lang === "id" ? "Karya Pilihan" : "Featured Works"}
                 </p>
               </div>
               <div>
                 <p className="font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
-                  <OdometerText value="6" />
+                  <OdometerText value={github ? String(github.publicRepos) : "—"} />
                 </p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  {lang === "id" ? "Semester" : "Semesters"}
+                  {lang === "id" ? "Repo GitHub" : "GitHub Repos"}
                 </p>
               </div>
               <div>
                 <p className="font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
-                  <OdometerText value="14+" />
+                  <OdometerText value={String(TECH_STACK.length)} />
                 </p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                   {lang === "id" ? "Teknologi" : "Tech Stack"}

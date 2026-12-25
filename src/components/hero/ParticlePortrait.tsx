@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Upload, RotateCcw } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { HERO_COPY } from "@/data/portfolio";
@@ -29,9 +28,7 @@ export default function ParticlePortrait() {
   const { theme } = useTheme();
   const themeRef = useRef(theme);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [imageSrc, setImageSrc] = useState("/portrait.png");
-  const [isCustom, setIsCustom] = useState(false);
+  const imageSrc = "/portrait.png";
   const [ready, setReady] = useState(false);
 
   const pointerRef = useRef<{
@@ -370,25 +367,6 @@ export default function ParticlePortrait() {
     });
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setImageSrc(reader.result);
-        setIsCustom(true);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const resetPortrait = () => {
-    setImageSrc("/portrait.png");
-    setIsCustom(false);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
   return (
     <div className="group relative flex flex-col items-center justify-center">
       <div
@@ -412,35 +390,6 @@ export default function ParticlePortrait() {
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
           {HERO_COPY.interactionHint[lang]}
         </span>
-      </div>
-
-      <div className="relative z-20 mt-3 flex items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          onChange={handleFileChange}
-          className="hidden"
-          aria-label="Upload portrait photo"
-        />
-        <button
-          type="button"
-          onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] backdrop-blur-md transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-        >
-          <Upload className="h-3 w-3" />
-          {HERO_COPY.ctaSecondary[lang]}
-        </button>
-        {isCustom && (
-          <button
-            type="button"
-            onClick={resetPortrait}
-            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            title="Reset default portrait"
-          >
-            <RotateCcw className="h-3 w-3" />
-          </button>
-        )}
       </div>
     </div>
   );

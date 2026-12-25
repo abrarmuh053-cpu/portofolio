@@ -24,9 +24,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Muh Abrar — Portofolio Mahasiswa IT & Web 3D Interaktif",
+  title: "Muh. Maulana Abrar — Mahasiswa Teknik Informatika FIKOM UMI",
   description:
-    "Portofolio interaktif monokrom Muh Abrar, mahasiswa IT yang membangun aplikasi web modern, animasi sinematik, dan pengalaman 3D real-time.",
+    "Portofolio pribadi Muh. Maulana Abrar, mahasiswa Teknik Informatika FIKOM UMI Makassar. Menampilkan ReWear UMI, Sistem Antrean Klinik (Java Swing & MySQL), sertifikat, dan aktivitas GitHub live.",
+  openGraph: {
+    title: "Muh. Maulana Abrar — Mahasiswa Teknik Informatika FIKOM UMI",
+    description:
+      "Portofolio pribadi Muh. Maulana Abrar: karya web, aplikasi desktop Java & MySQL, sertifikat resmi, dan aktivitas GitHub langsung.",
+    type: "website",
+    locale: "id_ID",
+  },
 };
 
 export default function RootLayout({

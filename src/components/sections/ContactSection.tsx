@@ -157,8 +157,8 @@ export default function ContactSection({
         setNeedsSetup(true);
         setErrorMsg(
           lang === "id"
-            ? "Access Key Web3Forms belum diisi di .env.local — gunakan tombol di bawah untuk langsung kirim via WhatsApp atau aplikasi email."
-            : "Web3Forms Access Key isn't configured in .env.local yet — use WhatsApp or your email app below."
+            ? "Pengiriman form langsung sedang dialihkan — gunakan WhatsApp atau tombol aplikasi email di bawah untuk langsung terhubung."
+            : "Direct form submission is currently redirected — use WhatsApp or the email app button below to connect right away."
         );
         return;
       }
@@ -193,7 +193,7 @@ export default function ContactSection({
       <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10">
         <div className="text-center">
           <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
-            09 / {lang === "id" ? "KONTAK & KOLABORASI" : "GET IN TOUCH"}
+            08 / {lang === "id" ? "KONTAK & KOLABORASI" : "GET IN TOUCH"}
           </RevealEyebrow>
           <h2 className="font-display mt-4 text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
             <MaskedHeadline
@@ -426,8 +426,10 @@ export default function ContactSection({
 
         <div className="mt-24 flex flex-col items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8 text-xs text-[var(--text-muted)] sm:flex-row">
           <p>
-            © 2026 {PROFILE.displayName} —{" "}
-            {lang === "id" ? "Portofolio Mahasiswa IT" : "IT Student Portfolio"}
+            © 2026 {PROFILE.displayName} ·{" "}
+            {lang === "id"
+              ? "Teknik Informatika FIKOM UMI"
+              : "Informatics, FIKOM UMI"}
           </p>
           <a
             href="#top"

@@ -8,7 +8,14 @@ import ParticlePortrait from "@/components/hero/ParticlePortrait";
 import { TechIcon } from "@/components/ui/BrandIcons";
 import { Magnetic, OdometerText } from "@/components/ui/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
-import { HERO_COPY, PROFILE, TECH_STACK } from "@/data/portfolio";
+import { useGithubStats } from "@/hooks/useGithubStats";
+import {
+  CERTIFICATES,
+  HERO_COPY,
+  PROFILE,
+  PROJECTS,
+  TECH_STACK,
+} from "@/data/portfolio";
 
 const AmbientStars = dynamic(() => import("@/components/canvas/AmbientStars"), {
   ssr: false,
@@ -16,7 +23,22 @@ const AmbientStars = dynamic(() => import("@/components/canvas/AmbientStars"), {
 
 export default function HeroSection() {
   const { lang } = useLanguage();
+  const github = useGithubStats();
   const marqueeItems = [...TECH_STACK, ...TECH_STACK];
+  const miniStats = [
+    {
+      value: github ? String(github.publicRepos) : "—",
+      label: { id: "Repo GitHub", en: "GitHub Repos" },
+    },
+    {
+      value: String(PROJECTS.length),
+      label: { id: "Karya Pilihan", en: "Featured Works" },
+    },
+    {
+      value: String(CERTIFICATES.length),
+      label: { id: "Sertifikat", en: "Certificates" },
+    },
+  ];
 
   return (
     <section
@@ -53,7 +75,7 @@ export default function HeroSection() {
           </p>
 
           <div className="mt-8 flex items-center gap-6 border-t border-[var(--border-hairline)] pt-5">
-            {HERO_COPY.miniStats.map((stat) => (
+            {miniStats.map((stat) => (
               <div key={stat.label.en}>
                 <p className="font-display text-lg font-bold text-[var(--text-primary)]">
                   <OdometerText value={stat.value} />

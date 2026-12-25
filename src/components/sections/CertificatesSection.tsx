@@ -90,7 +90,7 @@ export default function CertificatesSection() {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12">
           <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-            07 / {lang === "id" ? "SERTIFIKAT & PENCAPAIAN" : "CREDENTIALS"}
+            06 / {lang === "id" ? "SERTIFIKAT & PENCAPAIAN" : "CREDENTIALS"}
           </RevealEyebrow>
           <h2 className="font-display mt-3 text-4xl font-bold tracking-tight md:text-5xl">
             <MaskedHeadline
@@ -99,8 +99,15 @@ export default function CertificatesSection() {
           </h2>
         </div>
 
-        {/* Single-certificate Featured Wide Layout (looks sharp & authentic until more are added!) */}
-        {isSingle && single ? (
+        {/* Empty state slot ready for future certificates */}
+        {CERTIFICATES.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[var(--border-mid)] bg-[var(--bg-surface-alt)] px-6 py-10 text-center text-sm text-[var(--text-muted)]">
+            {lang === "id"
+              ? "Sertifikat resmi akan ditambahkan di sini."
+              : "Verified certificates will be added here."}
+          </div>
+        ) : isSingle && single ? (
+          <>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -174,6 +181,12 @@ export default function CertificatesSection() {
               </div>
             </SpotlightCard>
           </motion.div>
+          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            {lang === "id"
+              ? "Sertifikat & pencapaian baru akan ditambahkan di sini seiring waktu."
+              : "Additional certificates & credentials will be added here over time."}
+          </p>
+          </>
         ) : (
           <div
             onMouseLeave={() => setHoveredIdx(null)}

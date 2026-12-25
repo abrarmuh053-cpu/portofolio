@@ -72,7 +72,7 @@ export default function CommandPalette({
 
   const items = useMemo<CommandItem[]>(() => {
     const navGroup = lang === "id" ? "Navigasi" : "Navigation";
-    const projGroup = lang === "id" ? "Proyek (Preview 3D)" : "Projects (3D Preview)";
+    const projGroup = lang === "id" ? "Karya Pilihan" : "Featured Works";
     const actGroup = lang === "id" ? "Aksi Cepat" : "Quick Actions";
 
     const list: CommandItem[] = [
@@ -238,8 +238,8 @@ export default function CommandPalette({
                 onKeyDown={handleInputKey}
                 placeholder={
                   lang === "id"
-                    ? "Cari halaman, proyek 3D, atau aksi cepat..."
-                    : "Jump to section, 3D project, or quick action..."
+                    ? "Cari bagian halaman, karya pilihan, atau aksi cepat..."
+                    : "Jump to section, featured work, or quick action..."
                 }
                 className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none"
               />

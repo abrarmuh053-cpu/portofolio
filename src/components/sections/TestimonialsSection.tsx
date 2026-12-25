@@ -8,6 +8,7 @@ import { TESTIMONIALS } from "@/data/portfolio";
 
 export default function TestimonialsSection() {
   const { lang } = useLanguage();
+  if (TESTIMONIALS.length === 0) return null;
   const track = [...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
@@ -15,7 +16,7 @@ export default function TestimonialsSection() {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12">
           <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-            {lang === "id" ? "02 / TESTIMONI" : "02 / TESTIMONIALS"}
+            {lang === "id" ? "TESTIMONI" : "TESTIMONIALS"}
           </RevealEyebrow>
           <h2 className="font-display mt-3 text-4xl font-bold tracking-tight md:text-5xl">
             <MaskedHeadline

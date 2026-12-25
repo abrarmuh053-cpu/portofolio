@@ -11,8 +11,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { useGithubStats } from "@/hooks/useGithubStats";
 import {
-  CONTRIBUTION_TOTAL,
-  CONTRIBUTIONS,
+  EMPTY_CONTRIBUTIONS,
   PROFILE,
   type ContributionDay,
 } from "@/data/portfolio";
@@ -39,9 +38,9 @@ export default function ContributionSection() {
   const inView = useInView(sectionRef, { once: true, amount: 0.28 });
   const [hovered, setHovered] = useState<HoveredState | null>(null);
 
-  const activeDays = github?.days ?? CONTRIBUTIONS;
-  const activeTotal = github?.total ?? CONTRIBUTION_TOTAL;
-  const activeStreak = github?.longestStreak ?? 7;
+  const activeDays = github?.days ?? EMPTY_CONTRIBUTIONS;
+  const activeTotal = github?.total ?? null;
+  const activeStreak = github?.longestStreak ?? null;
 
   const weeks = useMemo(() => {
     const cols: ContributionDay[][] = [];
@@ -74,7 +73,7 @@ export default function ContributionSection() {
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-              08 / {lang === "id" ? "KONSISTENSI GITHUB" : "GITHUB ACTIVITY"}
+              07 / {lang === "id" ? "KONSISTENSI GITHUB" : "GITHUB ACTIVITY"}
             </RevealEyebrow>
             <h2 className="font-display mt-3 text-4xl font-bold tracking-tight md:text-5xl">
               <MaskedHeadline
@@ -90,11 +89,15 @@ export default function ContributionSection() {
           <div className="flex items-end gap-8">
             <div>
               <p className="font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
-                <CountUpNumber
-                  target={activeTotal}
-                  active={inView}
-                  duration={1200}
-                />
+                {activeTotal !== null ? (
+                  <CountUpNumber
+                    target={activeTotal}
+                    active={inView}
+                    duration={1200}
+                  />
+                ) : (
+                  "—"
+                )}
               </p>
               <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                 {lang === "id" ? "Kontribusi (52 Minggu)" : "Contributions (52w)"}
@@ -102,7 +105,11 @@ export default function ContributionSection() {
             </div>
             <div>
               <p className="font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
-                <CountUpNumber target={activeStreak} active={inView} duration={900} />
+                {activeStreak !== null ? (
+                  <CountUpNumber target={activeStreak} active={inView} duration={900} />
+                ) : (
+                  "—"
+                )}
               </p>
               <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                 {lang === "id" ? "Streak Terpanjang (Hari)" : "Longest Streak (Days)"}
