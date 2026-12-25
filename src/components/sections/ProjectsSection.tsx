@@ -18,7 +18,7 @@ const FILTER_OPTIONS: Array<{ key: FilterKey; label: { id: string; en: string } 
   { key: "all", label: { id: "Semua", en: "All" } },
   { key: "web", label: { id: "Web App", en: "Web App" } },
   { key: "3d", label: { id: "3D & WebGL", en: "3D & WebGL" } },
-  { key: "productivity", label: { id: "Produktivitas", en: "Productivity" } },
+  { key: "productivity", label: { id: "Desktop & Sistem", en: "Desktop & Systems" } },
 ];
 
 function matchesFilter(project: ProjectItem, filter: FilterKey) {

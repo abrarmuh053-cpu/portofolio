@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Rotate3D, X } from "lucide-react";
+import { ArrowUpRight, FileText, Rotate3D, X } from "lucide-react";
 import { SocialIcon } from "@/components/ui/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import type { ProjectItem } from "@/data/portfolio";
@@ -28,6 +28,11 @@ export default function ProjectModal({
   onClose: () => void;
 }) {
   const { lang } = useLanguage();
+  const [visualMode, setVisualMode] = useState<"preview" | "3d">("preview");
+
+  useEffect(() => {
+    setVisualMode(project?.imageUrl ? "preview" : "3d");
+  }, [project?.id, project?.imageUrl]);
 
   useEffect(() => {
     if (!project) return;
@@ -83,11 +88,45 @@ export default function ProjectModal({
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <div className="relative h-72 w-full md:h-96">
-                  <Project3DStage variant={project.scene3dVariant} />
-                  <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[var(--border-mid)] bg-[var(--bg-nav)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] backdrop-blur">
-                    <Rotate3D className="h-3 w-3" />
-                    {lang === "id" ? "Drag untuk memutar 3D" : "Drag to rotate 3D"}
-                  </div>
+                  {project.imageUrl && (
+                    <div className="absolute left-3 top-3 z-20 flex items-center gap-1 rounded-full border border-[var(--border-mid)] bg-[var(--bg-nav)] p-1 backdrop-blur">
+                      {(["preview", "3d"] as const).map((mode) => {
+                        const active = visualMode === mode;
+                        return (
+                          <button
+                            key={mode}
+                            type="button"
+                            onClick={() => setVisualMode(mode)}
+                            className={`rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition ${
+                              active
+                                ? "bg-[var(--btn-bg)] font-semibold text-[var(--btn-text)]"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                            }`}
+                          >
+                            {mode === "preview" ? "Preview" : "3D"}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {project.imageUrl && visualMode === "preview" ? (
+                    <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-mid)] bg-[var(--bg-page)]">
+                      <img
+                        src={project.imageUrl}
+                        alt={project.title}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <>
+                      <Project3DStage variant={project.scene3dVariant} />
+                      <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[var(--border-mid)] bg-[var(--bg-nav)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] backdrop-blur">
+                        <Rotate3D className="h-3 w-3" />
+                        {lang === "id" ? "Drag untuk memutar 3D" : "Drag to rotate 3D"}
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -141,15 +180,32 @@ export default function ProjectModal({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5">
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--btn-text)] transition hover:bg-[var(--btn-hover)]"
-                  >
-                    Live Demo
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--btn-text)] transition hover:bg-[var(--btn-hover)]"
+                    >
+                      Live Demo
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {project.reportUrl && (
+                    <a
+                      href={project.reportUrl}
+                      download
+                      className={
+                        project.demoUrl
+                          ? "inline-flex items-center gap-2 rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+                          : "inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--btn-text)] transition hover:bg-[var(--btn-hover)]"
+                      }
+                    >
+                      <FileText className="h-4 w-4" />
+                      {project.reportLabel?.[lang] ??
+                        (lang === "id" ? "Unduh Laporan" : "Download Report")}
+                    </a>
+                  )}
                   {project.repoUrl && (
                     <a
                       href={project.repoUrl}

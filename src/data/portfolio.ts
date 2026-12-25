@@ -25,8 +25,10 @@ export interface ProjectItem {
   mockupType: MockupType;
   imageUrl?: string;
   scene3dVariant: Scene3DVariant;
-  demoUrl: string;
+  demoUrl?: string;
   repoUrl?: string;
+  reportUrl?: string;
+  reportLabel?: Localized<string>;
 }
 
 export interface TestimonialItem {
@@ -149,6 +151,8 @@ export const TECH_STACK = [
   "Tailwind CSS",
   "Framer Motion",
   "Node.js",
+  "Java",
+  "MySQL",
   "PostgreSQL",
   "Prisma",
   "Figma",
@@ -203,44 +207,51 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/abrarmuh053-cpu/rewear-umi-app",
   },
   {
-    id: "eduspace-hub",
-    slug: "eduspace-hub",
-    category: { id: "Platform Kampus", en: "Campus Platform" },
-    title: "EduSpace — Academic & Task Operating System",
+    id: "sistem-antrean-klinik",
+    slug: "sistem-antrean-klinik",
+    category: {
+      id: "Desktop App · Java OOP",
+      en: "Desktop App · Java OOP",
+    },
+    title: "Sistem Antrean Klinik — Java Swing & MySQL",
     subtitle: {
-      id: "Manajemen mata kuliah, tugas, dan progres semester",
-      en: "Course, assignment, and semester progress workspace",
+      id: "Aplikasi desktop manajemen pasien, dokter, dan antrean berbasis PBO & MVC",
+      en: "OOP & MVC desktop app for clinic patient, doctor, and queue management",
     },
     description: {
-      id: "Sistem manajemen perkuliahan untuk membantu mahasiswa mengatur jadwal, deadline tugas kelompok, dan ringkasan IPK.",
-      en: "A student workspace to organize class schedules, group project deadlines, and GPA progress in one clean dashboard.",
+      id: "Aplikasi desktop berbasis Java Swing & MySQL (NetBeans IDE) untuk mengelola data pasien, dokter, dan alur antrean klinik secara digital dengan hak akses Admin dan Petugas.",
+      en: "A Java Swing & MySQL (NetBeans IDE) desktop application that digitizes clinic patient, doctor, and queue workflows with role-based Admin and Staff access.",
     },
     challenge: {
-      id: "Catatan kuliah, jadwal praktikum, dan deadline sering tersebar di berbagai grup chat sehingga mudah terlewat.",
-      en: "Lecture notes, lab schedules, and deadlines are scattered across chat groups and easy to miss.",
+      id: "Pencatatan data pasien, jadwal dokter, dan nomor antrean klinik secara manual memakai buku rawan kesalahan catat, sulit dicari, dan memperlambat pelayanan.",
+      en: "Manual paper-based logging of patients, doctors, and clinic queues is error-prone, hard to search, and slows down patient service.",
     },
     solution: {
-      id: "Merancang satu workspace terpadu dengan tampilan tabel bersih, status prioritas tugas, dan analitik beban mingguan.",
-      en: "Designed a unified workspace featuring clean tables, task priority flows, and weekly workload analytics.",
+      id: "Merancang sistem desktop berarsitektur MVC dengan konsep PBO lengkap (Abstraksi, Enkapsulasi, Inheritance, Polimorfisme, Generic List<E>, Exception Handling), database relasional MySQL via JDBC, serta autentikasi berbasis peran.",
+      en: "Engineered an MVC desktop system applying full OOP principles (Abstraction, Encapsulation, Inheritance, Polymorphism, Generics List<E>, Exception Handling), relational MySQL persistence via JDBC, and role-based login.",
     },
     highlights: {
       id: [
-        "Tampilan Kanban & daftar deadline terintegrasi kalender",
-        "Manajemen tugas kelompok dengan indikator progres",
-        "Skema database relasional rapi menggunakan PostgreSQL",
+        "Penerapan PBO lengkap: abstract class User, pewarisan Admin & Petugas, polimorfisme getRole(), serta List<E>",
+        "CRUD terintegrasi MySQL via JDBC untuk tabel User, Pasien, Dokter, dan status Antrean (Menunggu → Dipanggil → Selesai)",
+        "Dirancang dengan diagram UML (Use Case, Activity, Class Diagram) dan lolos Black Box Testing — Tugas Akhir PBO FIKOM UMI",
       ],
       en: [
-        "Integrated Kanban board and calendar deadline view",
-        "Group assignment tracker with live progress indicators",
-        "Clean relational schema powered by PostgreSQL",
+        "Full OOP architecture: abstract User class, Admin & Staff inheritance, getRole() polymorphism, and generic List<E>",
+        "MySQL CRUD via JDBC across User, Patient, Doctor, and Queue tables (Waiting → Called → Completed)",
+        "Designed with UML diagrams (Use Case, Activity, Class Diagram) and verified via Black Box Testing — FIKOM UMI OOP Final Project",
       ],
     },
-    tags: ["React", "Node.js", "PostgreSQL", "Prisma"],
+    tags: ["Java", "Java Swing", "MySQL", "JDBC", "MVC", "NetBeans"],
     year: "2026",
     mockupType: "academic",
+    imageUrl: "/projects/antrian-klinik.png",
     scene3dVariant: "torusKnot",
-    demoUrl: "https://example.com",
-    repoUrl: "https://github.com",
+    reportUrl: "/projects/laporan-antrian-klinik.docx",
+    reportLabel: {
+      id: "Laporan Akhir (DOCX)",
+      en: "Final Report (DOCX)",
+    },
   },
   {
     id: "mono-3d-lab",

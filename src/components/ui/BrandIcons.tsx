@@ -151,6 +151,46 @@ export function TechIcon({
     );
   }
 
+  if (key.includes("java") && !key.includes("javascript")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+        className={className}
+      >
+        <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17" />
+        <path d="M5 11h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5Z" />
+        <path d="M4 20h14" />
+        <path d="M9 3c.8 1-.8 2 0 3.2" />
+        <path d="M13 3c.8 1-.8 2 0 3.2" />
+      </svg>
+    );
+  }
+
+  if (key.includes("mysql")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+        className={className}
+      >
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+        <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+      </svg>
+    );
+  }
+
   if (key.includes("postgres") || key.includes("prisma")) {
     return <Layers className={className} />;
   }
