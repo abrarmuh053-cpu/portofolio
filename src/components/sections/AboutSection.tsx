@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGithubStats } from "@/hooks/useGithubStats";
-import { ABOUT_COPY, PROJECTS, TECH_STACK } from "@/data/portfolio";
+import { ABOUT_COPY, PROJECTS, TECH_STACK, TIMELINE } from "@/data/portfolio";
 
 export default function AboutSection() {
   const { lang } = useLanguage();
@@ -145,6 +145,55 @@ export default function AboutSection() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Learning & Project Journey Timeline */}
+      <div className="mx-auto mt-20 max-w-7xl px-6 md:px-10">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+              {lang === "id" ? "PERJALANAN BELAJAR" : "LEARNING JOURNEY"}
+            </p>
+            <h3 className="font-display mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] md:text-3xl">
+              {lang === "id" ? "Langkah demi langkah." : "Step by step."}
+            </h3>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            2024 — 2026
+          </span>
+        </div>
+
+        <div className="relative border-l border-[var(--border-mid)] pl-6 md:grid md:grid-cols-4 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-8">
+          {TIMELINE.map((item, idx) => (
+            <motion.div
+              key={item.period}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="relative pb-8 last:pb-0 md:pb-0"
+            >
+              <span
+                aria-hidden
+                className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--bg-page)] bg-[var(--text-primary)] md:-top-[37px] md:left-0"
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                  {item.period}
+                </span>
+                <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
+                  {item.tag[lang]}
+                </span>
+              </div>
+              <h4 className="font-display mt-2.5 text-base font-bold leading-snug text-[var(--text-primary)]">
+                {item.title[lang]}
+              </h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                {item.description[lang]}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
 

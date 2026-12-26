@@ -8,6 +8,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  FileDown,
   Loader2,
   Mail,
   Send,
@@ -442,7 +443,16 @@ export default function ContactSection({
               ? "Teknik Informatika FIKOM UMI"
               : "Informatics, FIKOM UMI"}
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={PROFILE.cvUrl}
+              download="CV-Muh-Maulana-Abrar.pdf"
+              data-cursor-label={lang === "id" ? "UNDUH CV" : "GET CV"}
+              className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-[var(--text-muted)] transition hover:text-[var(--text-primary)]"
+            >
+              <FileDown className="h-3.5 w-3.5" />
+              {lang === "id" ? "Unduh CV" : "CV (PDF)"}
+            </a>
             <button
               type="button"
               onClick={handleCopyLink}

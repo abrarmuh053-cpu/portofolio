@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Box,
   Copy,
+  FileDown,
   Globe,
   Moon,
   Search,
@@ -174,6 +175,25 @@ export default function CommandPalette({
             lang === "id"
               ? "Email disalin ke clipboard!"
               : "Email copied to clipboard!"
+          );
+          onClose();
+        },
+      },
+      {
+        id: "act-cv",
+        group: actGroup,
+        label: lang === "id" ? "Unduh CV (PDF)" : "Download Resume (PDF)",
+        hint: "A4 PDF",
+        icon: <FileDown className="h-3.5 w-3.5" />,
+        action: () => {
+          const a = document.createElement("a");
+          a.href = PROFILE.cvUrl;
+          a.download = "CV-Muh-Maulana-Abrar.pdf";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          onNotify(
+            lang === "id" ? "Mengunduh CV (PDF)..." : "Downloading Resume (PDF)..."
           );
           onClose();
         },

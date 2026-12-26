@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileDown } from "lucide-react";
 import ParticlePortrait from "@/components/hero/ParticlePortrait";
 import { TechIcon } from "@/components/ui/BrandIcons";
 import { Magnetic, OdometerText } from "@/components/ui/MotionPrimitives";
@@ -142,15 +142,26 @@ export default function HeroSection() {
             ))}
           </div>
 
-          <Magnetic className="mt-7">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+            <Magnetic>
+              <a
+                href="#work"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--btn-text)] transition duration-300 hover:bg-[var(--btn-hover)]"
+              >
+                {HERO_COPY.ctaPrimary[lang]}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+            </Magnetic>
             <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-6 py-3 text-sm font-semibold text-[var(--btn-text)] transition duration-300 hover:bg-[var(--btn-hover)]"
+              href={PROFILE.cvUrl}
+              download="CV-Muh-Maulana-Abrar.pdf"
+              data-cursor-label={lang === "id" ? "UNDUH CV" : "GET CV"}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
             >
-              {HERO_COPY.ctaPrimary[lang]}
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <FileDown className="h-4 w-4" />
+              {lang === "id" ? "Unduh CV" : "Resume"}
             </a>
-          </Magnetic>
+          </div>
         </motion.div>
       </div>
 

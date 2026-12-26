@@ -96,6 +96,7 @@ export const PROFILE = {
   },
   email: "abrarmuh053@gmail.com",
   githubUsername: "abrarmuh053-cpu",
+  cvUrl: "/cv-muh-maulana-abrar.pdf",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6282315969987",
   location: {
     id: "Makassar, Indonesia · WITA",
@@ -204,6 +205,29 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
     mockupType: "transit",
     imageUrl: "/projects/rewear-umi.png",
+    gallery: [
+      {
+        url: "/projects/rewear-umi.png",
+        caption: {
+          id: "Tampilan Utama Desktop — Hero & Identitas Visual UMI",
+          en: "Desktop Hero View — UMI Green-Gold Brand Identity",
+        },
+      },
+      {
+        url: "/projects/rewear-umi-flow.png",
+        caption: {
+          id: "Bagian Alur & Fitur Marketplace Preloved Mahasiswa UMI",
+          en: "Marketplace Flow & Feature Highlights Section",
+        },
+      },
+      {
+        url: "/projects/rewear-umi-mobile.png",
+        caption: {
+          id: "Tampilan Responsif Perangkat Mobile (390px) & Ringkasan Fitur",
+          en: "Responsive Mobile Layout (390px) & Feature Summary",
+        },
+      },
+    ],
     scene3dVariant: "octahedronGrid",
     demoUrl: "https://rewear-app-wheat.vercel.app/",
     repoUrl: "https://github.com/abrarmuh053-cpu/rewear-umi-app",
@@ -434,6 +458,64 @@ export const FAQS: FaqItem[] = [
       id: "Anda dapat langsung mengisi formulir kontak di bagian bawah halaman atau menghubungi melalui WhatsApp, email abrarmuh053@gmail.com, LinkedIn, maupun Instagram @mhmmadabrar13.",
       en: "You can submit the contact form at the bottom of the page or reach out directly via WhatsApp, email abrarmuh053@gmail.com, LinkedIn, or Instagram @mhmmadabrar13.",
     },
+  },
+];
+
+export interface TimelineItem {
+  period: string;
+  title: Localized<string>;
+  description: Localized<string>;
+  tag: Localized<string>;
+}
+
+export const TIMELINE: TimelineItem[] = [
+  {
+    period: "2024",
+    title: {
+      id: "Mulai Kuliah S1 Teknik Informatika",
+      en: "Started B.Sc. in Informatics",
+    },
+    description: {
+      id: "Bergabung di Fakultas Ilmu Komputer (FIKOM), Universitas Muslim Indonesia (UMI), Makassar dan mendalami dasar pemrograman, algoritma, serta basis data.",
+      en: "Joined the Faculty of Computer Science (FIKOM) at Universitas Muslim Indonesia (UMI), Makassar, focusing on programming fundamentals, algorithms, and databases.",
+    },
+    tag: { id: "Pendidikan", en: "Education" },
+  },
+  {
+    period: "Apr 2026",
+    title: {
+      id: "Sistem Antrean Klinik (Tugas Akhir PBO)",
+      en: "Clinic Queue System (OOP Final Project)",
+    },
+    description: {
+      id: "Membangun aplikasi desktop Java Swing & MySQL (NetBeans IDE) berarsitektur MVC dengan konsep PBO lengkap, diagram UML, dan Black Box Testing.",
+      en: "Built a Java Swing & MySQL (NetBeans IDE) desktop application using MVC architecture, full OOP concepts, UML diagrams, and Black Box Testing.",
+    },
+    tag: { id: "Java · MySQL", en: "Java · MySQL" },
+  },
+  {
+    period: "Okt 2026",
+    title: {
+      id: 'Seminar IT — "The Future Of Hologram Technology"',
+      en: 'IT Seminar — "The Future Of Hologram Technology"',
+    },
+    description: {
+      id: "Mengikuti Seminar IT yang diselenggarakan FIKOM UMI dengan sertifikat resmi No.533/c.13/FIK-UMI/X/2026.",
+      en: "Attended the FIKOM UMI IT Seminar with verified certificate No.533/c.13/FIK-UMI/X/2026.",
+    },
+    tag: { id: "Sertifikat", en: "Certificate" },
+  },
+  {
+    period: "Des 2026",
+    title: {
+      id: "ReWear UMI & Portofolio Live di Vercel",
+      en: "ReWear UMI & Portfolio Live on Vercel",
+    },
+    description: {
+      id: "Meluncurkan marketplace preloved kampus ReWear UMI dan membangun portofolio interaktif monokrom terhubung langsung ke GitHub & Vercel.",
+      en: "Shipped the ReWear UMI campus preloved marketplace and launched this monochrome interactive portfolio connected live to GitHub & Vercel.",
+    },
+    tag: { id: "Web · Live", en: "Web · Live" },
   },
 ];
 
