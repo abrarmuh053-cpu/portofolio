@@ -164,34 +164,41 @@ export default function AboutSection() {
           </span>
         </div>
 
-        <div className="relative border-l border-[var(--border-mid)] pl-6 md:grid md:grid-cols-4 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-8">
+        <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {TIMELINE.map((item, idx) => (
             <motion.div
               key={item.period}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="relative pb-8 last:pb-0 md:pb-0"
+              className="flex"
             >
-              <span
-                aria-hidden
-                className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--bg-page)] bg-[var(--text-primary)] md:-top-[37px] md:left-0"
-              />
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-                  {item.period}
+              <SpotlightCard className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition hover:border-[var(--border-strong)]">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -bottom-3 right-3 select-none font-display text-6xl font-bold leading-none text-[var(--text-primary)] opacity-[0.04] transition-opacity duration-300 group-hover:opacity-[0.09]"
+                >
+                  0{idx + 1}
                 </span>
-                <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
-                  {item.tag[lang]}
-                </span>
-              </div>
-              <h4 className="font-display mt-2.5 text-base font-bold leading-snug text-[var(--text-primary)]">
-                {item.title[lang]}
-              </h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                {item.description[lang]}
-              </p>
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
+                      <span className="h-2 w-2 rounded-full bg-[var(--text-primary)]" />
+                      {item.period}
+                    </span>
+                    <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
+                      {item.tag[lang]}
+                    </span>
+                  </div>
+                  <h4 className="font-display mt-4 text-base font-bold leading-snug text-[var(--text-primary)]">
+                    {item.title[lang]}
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                    {item.description[lang]}
+                  </p>
+                </div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </div>

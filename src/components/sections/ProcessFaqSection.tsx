@@ -47,11 +47,18 @@ export default function ProcessFaqSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
             >
-              <SpotlightCard className="group relative h-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--border-strong)]">
+              <SpotlightCard className="group relative h-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--border-strong)]">
                 <div
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-[1px] origin-left scale-x-0 bg-[var(--text-primary)] opacity-70 transition-transform duration-500 group-hover:scale-x-100"
                 />
+                {/* Faint Ghost Index */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -bottom-4 right-3 select-none font-display text-7xl font-bold leading-none text-[var(--text-primary)] opacity-[0.04] transition-opacity duration-300 group-hover:opacity-[0.08]"
+                >
+                  {step.number}
+                </span>
                 <div className="relative z-10">
                   <span className="font-mono text-xs text-[var(--text-muted)] transition group-hover:text-[var(--text-primary)]">
                     {step.number}

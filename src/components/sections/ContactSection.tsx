@@ -436,7 +436,7 @@ export default function ContactSection({
           </form>
         </div>
 
-        <div className="mt-24 flex flex-col items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8 text-xs text-[var(--text-muted)] sm:flex-row">
+        <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8 text-xs text-[var(--text-muted)] sm:flex-row">
           <p>
             © 2026 {PROFILE.displayName} ·{" "}
             {lang === "id"
@@ -470,6 +470,16 @@ export default function ContactSection({
               <ArrowUp className="h-3.5 w-3.5" />
             </a>
           </div>
+        </div>
+
+        {/* Giant Editorial Hollow Outline Wordmark */}
+        <div
+          aria-hidden
+          className="pointer-events-none mt-10 select-none overflow-hidden text-center"
+        >
+          <p className="text-outline font-display text-[22vw] font-bold leading-[0.82] tracking-[-0.06em] opacity-35 sm:text-[18vw] lg:text-[210px]">
+            {PROFILE.brand}
+          </p>
         </div>
       </div>
     </footer>

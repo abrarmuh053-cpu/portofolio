@@ -39,33 +39,37 @@ html.dark {
   --heat-2: rgba(255, 255, 255, 0.44);
   --heat-3: rgba(255, 255, 255, 0.72);
   --heat-4: #ffffff;
+  --card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --beam-color: rgba(255, 255, 255, 0.55);
   color-scheme: dark;
 }
 
 /* Crisp Studio Alabaster Light Theme */
 html.light {
-  --bg-page: #fafafa;
+  --bg-page: #f7f7f8;
   --bg-surface: #ffffff;
   --bg-surface-hover: #f4f4f5;
-  --bg-surface-alt: #f4f4f5;
+  --bg-surface-alt: #f2f2f4;
   --bg-elevated: #ececef;
-  --bg-nav: rgba(250, 250, 250, 0.86);
+  --bg-nav: rgba(255, 255, 255, 0.84);
   --bg-badge: rgba(9, 9, 11, 0.045);
-  --bg-modal-overlay: rgba(244, 244, 245, 0.82);
+  --bg-modal-overlay: rgba(244, 244, 245, 0.84);
   --text-primary: #09090b;
   --text-secondary: #3f3f46;
   --text-muted: #52525b;
   --text-dim: #71717a;
-  --border-hairline: rgba(9, 9, 11, 0.10);
-  --border-mid: rgba(9, 9, 11, 0.16);
-  --border-strong: rgba(9, 9, 11, 0.34);
+  --border-hairline: rgba(9, 9, 11, 0.09);
+  --border-mid: rgba(9, 9, 11, 0.14);
+  --border-strong: rgba(9, 9, 11, 0.30);
   --btn-bg: #09090b;
   --btn-text: #fafafa;
   --btn-hover: #27272a;
   --spotlight: rgba(9, 9, 11, 0.055);
   --outline-stroke: rgba(9, 9, 11, 0.44);
   --hero-halo: rgba(9, 9, 11, 0.05);
-  --fade-edge: #fafafa;
+  --fade-edge: #f7f7f8;
   --selection-bg: #09090b;
   --selection-text: #fafafa;
   --scrollbar-thumb: rgba(9, 9, 11, 0.22);
@@ -74,6 +78,10 @@ html.light {
   --heat-2: rgba(9, 9, 11, 0.44);
   --heat-3: rgba(9, 9, 11, 0.72);
   --heat-4: #09090b;
+  --card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 14px 36px -22px rgba(9, 9, 11, 0.18), 0 1px 3px rgba(9, 9, 11, 0.05);
+  --grid-line: rgba(9, 9, 11, 0.05);
+  --beam-color: rgba(9, 9, 11, 0.42);
   color-scheme: light;
 }
 
@@ -82,13 +90,18 @@ html.light {
     background-color: var(--bg-page);
     color: var(--text-primary);
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-page);
     color: var(--text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html.light body {
+    background-image: radial-gradient(ellipse 90% 55% at 50% -10%, #ffffff 0%, #f7f7f8 68%);
   }
 
   ::selection {
@@ -272,6 +285,92 @@ html.light {
   }
 }
 
+/* Studio card elevation & inner rim light */
+.card-depth {
+  box-shadow: var(--card-rim), var(--card-shadow);
+}
+
+/* Faint Swiss architectural grid faded gracefully at edges */
+.architectural-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 68% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 68% at 50% 50%, #000 35%, transparent 100%);
+}
+
+/* Specular animated border sweep on hover for featured project cards */
+@keyframes border-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-beam-card {
+  position: relative;
+}
+
+.border-beam-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg 265deg,
+    var(--beam-color) 320deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 20;
+}
+
+.border-beam-card:hover::after {
+  opacity: 1;
+  animation: border-beam-spin 3.4s linear infinite;
+}
+
+/* Glass shine sweep on primary CTA buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-shine:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
 /* Respect OS-level reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -280,8 +379,13 @@ html.light {
 
   .animate-marquee,
   .animate-marquee-slow,
-  .animate-marquee-reverse {
+  .animate-marquee-reverse,
+  .border-beam-card:hover::after {
     animation: none !important;
+  }
+
+  .btn-shine::after {
+    display: none;
   }
 
   ::view-transition-new(root) {

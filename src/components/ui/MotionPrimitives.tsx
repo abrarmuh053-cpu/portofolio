@@ -31,8 +31,26 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Horizontal left-to-right wipe reveal for section eyebrow tags (01 / KARYA, etc.).
+ * Horizontal left-to-right wipe reveal + brief mono decode/scramble for section eyebrow tags.
  */
+const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_";
+
+function extractText(node: React.ReactNode): string | null {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) {
+    const parts: string[] = [];
+    for (const child of node) {
+      if (typeof child === "string" || typeof child === "number") {
+        parts.push(String(child));
+      } else {
+        return null;
+      }
+    }
+    return parts.join("");
+  }
+  return null;
+}
+
 export function RevealEyebrow({
   children,
   className = "",
@@ -42,15 +60,63 @@ export function RevealEyebrow({
   className?: string;
   delay?: number;
 }) {
+  const ref = useRef<HTMLParagraphElement | null>(null);
+  const inView = useInView(ref, { once: false, amount: 0.3 });
+  const rawText = extractText(children);
+  const [decoded, setDecoded] = useState<string | null>(rawText);
+
+  useEffect(() => {
+    if (!rawText) {
+      setDecoded(null);
+      return;
+    }
+    if (!inView) {
+      setDecoded(rawText);
+      return;
+    }
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setDecoded(rawText);
+      return;
+    }
+
+    const total = rawText.length;
+    const duration = 320;
+    const start = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const locked = Math.floor(progress * total);
+      let next = "";
+      for (let i = 0; i < total; i++) {
+        const ch = rawText[i];
+        if (i < locked || ch === " " || ch === "·" || ch === "-") {
+          next += ch;
+        } else {
+          next += SCRAMBLE_CHARS[(Math.floor(now / 30) + i * 7) % SCRAMBLE_CHARS.length];
+        }
+      }
+      setDecoded(progress >= 1 ? rawText : next);
+      if (progress < 1) rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, rawText]);
+
   return (
     <motion.p
+      ref={ref}
       initial={{ opacity: 0, x: -12, clipPath: "inset(0 100% 0 0)" }}
       whileInView={{ opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" }}
       viewport={{ once: false, amount: 0.3, margin: "0px 0px -70px 0px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.58, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
-      {children}
+      {rawText !== null ? (decoded ?? rawText) : children}
     </motion.p>
   );
 }
@@ -281,7 +347,7 @@ export function SpotlightCard({
             ? "transform 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.3s, background-color 0.3s"
             : undefined,
         }}
-        className={`spotlight-surface text-left ${className}`}
+        className={`spotlight-surface card-depth text-left ${className}`}
       >
         {children}
       </button>
@@ -301,7 +367,7 @@ export function SpotlightCard({
           ? "transform 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.3s"
           : undefined,
       }}
-      className={`spotlight-surface ${className}`}
+      className={`spotlight-surface card-depth ${className}`}
     >
       {children}
     </div>

@@ -37,7 +37,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-300">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-300">
       <IntroPreloader />
       <div aria-hidden className="studio-grain" />
       <ScrollProgressBar />

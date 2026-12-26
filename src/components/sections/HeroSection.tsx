@@ -34,6 +34,7 @@ export default function HeroSection() {
   const centerY = useTransform(scrollYProgress, [0, 1], [0, 32]);
   const rightY = useTransform(scrollYProgress, [0, 1], [0, -56]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.16], [0.75, 0]);
 
   const marqueeItems = [...TECH_STACK, ...TECH_STACK];
   const miniStats = [
@@ -58,19 +59,28 @@ export default function HeroSection() {
       className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[var(--bg-page)] pt-20 transition-colors duration-300"
     >
       <AmbientStars />
+      <div aria-hidden className="architectural-grid absolute inset-0 z-0 opacity-85" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--hero-halo)_0%,transparent_62%)]"
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-6 py-8 md:px-10 lg:grid-cols-12 lg:gap-4">
+      {/* Precision Corner Crosshairs (+) */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-8 top-24 bottom-24 z-10 mx-auto hidden max-w-7xl lg:block">
+        <span className="absolute left-0 top-0 font-mono text-xs text-[var(--text-dim)] opacity-60">+</span>
+        <span className="absolute right-0 top-0 font-mono text-xs text-[var(--text-dim)] opacity-60">+</span>
+        <span className="absolute bottom-0 left-0 font-mono text-xs text-[var(--text-dim)] opacity-60">+</span>
+        <span className="absolute bottom-0 right-0 font-mono text-xs text-[var(--text-dim)] opacity-60">+</span>
+      </div>
+
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-5 py-8 sm:px-6 md:px-10 lg:grid-cols-12 lg:gap-4">
         {/* LEFT */}
         <motion.div
           initial={{ opacity: 0, x: -28 }}
           animate={{ opacity: 1, x: 0 }}
           style={{ y: leftY, opacity: contentOpacity }}
           transition={{ duration: 0.72, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="order-2 flex flex-col items-center text-center lg:order-1 lg:col-span-3 lg:items-start lg:text-left"
+          className="order-2 flex min-w-0 max-w-full flex-col items-center text-center lg:order-1 lg:col-span-3 lg:items-start lg:text-left"
         >
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--text-primary)]" />
@@ -87,7 +97,7 @@ export default function HeroSection() {
             {PROFILE.role[lang]}
           </p>
 
-          <div className="mt-8 flex items-center gap-6 border-t border-[var(--border-hairline)] pt-5">
+          <div className="mt-8 flex max-w-full flex-wrap justify-center gap-5 border-t border-[var(--border-hairline)] pt-5 sm:gap-6 lg:justify-start">
             {miniStats.map((stat) => (
               <div key={stat.label.en}>
                 <p className="font-display text-lg font-bold text-[var(--text-primary)]">
@@ -118,7 +128,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, x: 0 }}
           style={{ y: rightY, opacity: contentOpacity }}
           transition={{ duration: 0.72, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="order-3 flex flex-col items-center text-center lg:col-span-3 lg:items-start lg:text-left"
+          className="order-3 flex min-w-0 max-w-full flex-col items-center text-center lg:col-span-3 lg:items-start lg:text-left"
         >
           <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl">
             <span className="block text-[var(--text-primary)]">{HERO_COPY.headlineTop[lang]}</span>
@@ -146,7 +156,7 @@ export default function HeroSection() {
             <Magnetic>
               <a
                 href="#work"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--btn-text)] transition duration-300 hover:bg-[var(--btn-hover)]"
+                className="btn-shine group inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--btn-text)] transition duration-300 hover:bg-[var(--btn-hover)]"
               >
                 {HERO_COPY.ctaPrimary[lang]}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -164,6 +174,22 @@ export default function HeroSection() {
           </div>
         </motion.div>
       </div>
+
+      {/* Minimal Scroll Indicator (auto-fades on scroll) */}
+      <motion.div
+        aria-hidden
+        style={{ opacity: cueOpacity }}
+        className="pointer-events-none relative z-10 hidden flex-col items-center gap-2 lg:flex"
+      >
+        <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-[var(--text-muted)]">
+          Scroll
+        </span>
+        <motion.span
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          className="h-6 w-[1px] bg-gradient-to-b from-[var(--text-primary)] to-transparent"
+        />
+      </motion.div>
 
       {/* Bottom Infinite Monochrome Tech Marquee */}
       <div className="marquee-pause-group relative z-10 mt-6 border-y border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] py-4 backdrop-blur-sm transition-colors duration-300">

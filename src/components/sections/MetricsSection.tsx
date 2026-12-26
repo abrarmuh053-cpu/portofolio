@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -18,6 +18,9 @@ import {
   PROFILE,
   PROJECTS,
 } from "@/data/portfolio";
+
+const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function MetricsSection() {
   const { lang } = useLanguage();
@@ -64,6 +67,29 @@ export default function MetricsSection() {
       value: github ? String(github.followers) : "—",
     },
   ];
+
+  // Real 12-month contribution aggregation directly from live GitHub API days
+  const monthlyTrend = useMemo(() => {
+    if (!github || github.days.length === 0) return [];
+    const buckets = new Map<string, number>();
+    for (const d of github.days) {
+      const ym = d.date.slice(0, 7);
+      buckets.set(ym, (buckets.get(ym) ?? 0) + d.count);
+    }
+    const sorted = Array.from(buckets.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-12);
+    const maxVal = Math.max(1, ...sorted.map(([, v]) => v));
+    return sorted.map(([ym, count]) => {
+      const mIdx = Math.max(0, Math.min(11, Number(ym.split("-")[1]) - 1));
+      return {
+        ym,
+        month: (lang === "id" ? MONTHS_ID : MONTHS_EN)[mIdx],
+        count,
+        pct: count === 0 ? 6 : Math.max(14, Math.round((count / maxVal) * 100)),
+      };
+    });
+  }, [github, lang]);
 
   return (
     <section
@@ -133,24 +159,64 @@ export default function MetricsSection() {
                 </a>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-4">
                 {liveStats.map((item) => (
                   <div key={item.label.en}>
                     <p className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
                       <OdometerText value={item.value} />
                     </p>
-                    <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                    <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                       {item.label[lang]}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-6 text-xs text-[var(--text-muted)]">
-                {lang === "id"
-                  ? "Sinkron otomatis dari GitHub API & kalender kontribusi publik."
-                  : "Synced automatically from the GitHub API & public contribution calendar."}
-              </p>
+              {/* Real 12-Month Contribution Sparkline */}
+              {monthlyTrend.length > 0 && (
+                <div className="mt-7 border-t border-[var(--border-hairline)] pt-5">
+                  <div className="mb-2.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                    <span>{lang === "id" ? "Tren 12 Bulan Terakhir" : "12-Month Trend"}</span>
+                    <span>{github?.total} total</span>
+                  </div>
+                  <div className="flex h-16 items-end gap-1.5">
+                    {monthlyTrend.map((m, idx) => (
+                      <div
+                        key={m.ym}
+                        title={`${m.month} ${m.ym.slice(0, 4)}: ${m.count}`}
+                        className="group/bar flex h-full flex-1 flex-col items-center justify-end gap-1"
+                      >
+                        <motion.span
+                          initial={{ scaleY: 0 }}
+                          whileInView={{ scaleY: 1 }}
+                          viewport={{ once: true, amount: 0.3 }}
+                          transition={{
+                            duration: 0.55,
+                            delay: idx * 0.035,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          style={{ height: `${m.pct}%`, transformOrigin: "bottom" }}
+                          className={`w-full rounded-t-[4px] transition-opacity ${
+                            m.count > 0
+                              ? "bg-[var(--text-primary)] opacity-75 group-hover/bar:opacity-100"
+                              : "bg-[var(--border-mid)] opacity-50"
+                          }`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-1.5 flex items-center justify-between gap-1.5">
+                    {monthlyTrend.map((m) => (
+                      <span
+                        key={m.ym}
+                        className="flex-1 text-center font-mono text-[8px] uppercase text-[var(--text-dim)]"
+                      >
+                        {m.month.slice(0, 1)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </SpotlightCard>
 

@@ -40,6 +40,10 @@ function EditorialProjectRow({
 }) {
   const { lang } = useLanguage();
   const reverse = index % 2 === 1;
+  const slideCount = project.gallery?.length ?? (project.imageUrl ? 1 : 0);
+  const windowLabel = project.demoUrl
+    ? project.demoUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : `${project.slug}.app`;
 
   return (
     <motion.div
@@ -55,17 +59,34 @@ function EditorialProjectRow({
         tilt
         cursorLabel={lang === "id" ? "LIHAT" : "VIEW"}
         onClick={onSelect}
-        className="group grid w-full grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-mid)] bg-[var(--bg-surface)] transition hover:border-[var(--border-strong)] lg:grid-cols-12"
+        className="border-beam-card group grid w-full grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-mid)] bg-[var(--bg-surface)] transition hover:border-[var(--border-strong)] lg:grid-cols-12"
       >
         <div
-          className={`relative z-10 overflow-hidden lg:col-span-7 ${
+          className={`relative z-10 flex flex-col overflow-hidden lg:col-span-7 ${
             reverse
               ? "lg:order-2 lg:border-l lg:border-[var(--border-hairline)]"
               : "lg:border-r lg:border-[var(--border-hairline)]"
           }`}
         >
+          {/* Minimal Studio Window Chrome Bar */}
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex shrink-0 items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--border-mid)]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--border-hairline)]" />
+              </span>
+              <span className="truncate font-mono text-[10px] text-[var(--text-muted)]">
+                {windowLabel}
+              </span>
+            </div>
+            <span className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--text-secondary)]">
+              {slideCount > 1 ? `${slideCount} Slide · 3D` : "Preview · 3D"}
+            </span>
+          </div>
+
           {project.imageUrl ? (
-            <div className="relative h-64 w-full overflow-hidden bg-[var(--bg-elevated)] lg:h-full lg:min-h-[340px]">
+            <div className="relative h-64 w-full flex-1 overflow-hidden bg-[var(--bg-elevated)] lg:min-h-[320px]">
               <img
                 src={project.imageUrl}
                 alt={project.title}
@@ -73,7 +94,7 @@ function EditorialProjectRow({
               />
             </div>
           ) : (
-            <div className="transition-transform duration-500 group-hover:scale-[1.03] [&_>div]:h-64 [&_>div]:lg:h-full [&_>div]:border-b-0">
+            <div className="flex-1 transition-transform duration-500 group-hover:scale-[1.03] [&_>div]:h-64 [&_>div]:lg:h-full [&_>div]:border-b-0">
               <ProjectMockup type={project.mockupType} />
             </div>
           )}

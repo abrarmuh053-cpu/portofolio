@@ -18,6 +18,8 @@ export default function IntroPreloader() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Skip intro when deep-linked to a section hash or already scrolled down
+    if (window.location.hash || window.scrollY > 40) return;
 
     try {
       if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;

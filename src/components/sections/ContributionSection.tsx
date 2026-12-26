@@ -87,6 +87,25 @@ export default function ContributionSection() {
     return cols;
   }, [activeDays]);
 
+  const monthMarkers = useMemo(() => {
+    if (!github) return [] as Array<{ col: number; label: string }>;
+    const months = lang === "id"
+      ? ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+      : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const markers: Array<{ col: number; label: string }> = [];
+    let lastMonth = -1;
+    weeks.forEach((week, wi) => {
+      const first = week[0];
+      if (!first || first.date.startsWith("empty-")) return;
+      const m = Number(first.date.split("-")[1]) - 1;
+      if (m >= 0 && m <= 11 && m !== lastMonth) {
+        markers.push({ col: wi, label: months[m] });
+        lastMonth = m;
+      }
+    });
+    return markers;
+  }, [github, weeks, lang]);
+
   const handleCellEnter = (
     day: ContributionDay,
     e: React.MouseEvent<HTMLButtonElement> | React.FocusEvent<HTMLButtonElement>
@@ -219,7 +238,26 @@ export default function ContributionSection() {
           </div>
 
           <div className="overflow-x-auto pb-2">
-            <div className="flex w-max gap-[5px]">
+            <div className="w-max">
+              {/* Aligned Month Labels Row */}
+              {monthMarkers.length > 0 && (
+                <div className="mb-2 flex gap-[5px] font-mono text-[9px] uppercase text-[var(--text-dim)]">
+                  {weeks.map((_, wi) => {
+                    const hit = monthMarkers.find((m) => m.col === wi);
+                    return (
+                      <div key={wi} className="relative h-3 w-3 shrink-0 md:w-3.5">
+                        {hit && (
+                          <span className="absolute left-0 top-0 whitespace-nowrap">
+                            {hit.label}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="flex w-max gap-[5px]">
               {weeks.map((week, wi) => (
                 <motion.div
                   key={`${github ? "live" : "init"}-${wi}`}
@@ -250,6 +288,7 @@ export default function ContributionSection() {
                   ))}
                 </motion.div>
               ))}
+              </div>
             </div>
           </div>
 

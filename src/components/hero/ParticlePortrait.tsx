@@ -28,6 +28,7 @@ export default function ParticlePortrait() {
   const { theme } = useTheme();
   const themeRef = useRef(theme);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const sizeRef = useRef(520);
   const imageSrc = "/portrait.png";
   const [ready, setReady] = useState(false);
 
@@ -62,9 +63,14 @@ export default function ParticlePortrait() {
     let particles: Particle[] = [];
     let frameCount = 0;
 
-    // Restored exact desktop size (520) & stipple pitch (3px) matching the beloved dark mode look
+    // Exact desktop size (520) & stipple pitch (3px) preserved untouched; responsive fit on small mobile
     const size =
-      window.innerWidth < 640 ? 340 : window.innerWidth < 1024 ? 440 : 520;
+      window.innerWidth < 640
+        ? Math.min(310, Math.max(250, window.innerWidth - 56))
+        : window.innerWidth < 1024
+          ? 440
+          : 520;
+    sizeRef.current = size;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = size * dpr;
     canvas.height = size * dpr;
@@ -340,8 +346,9 @@ export default function ParticlePortrait() {
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = e.clientX - rect.left;
-    const ny = e.clientY - rect.top;
+    const scale = sizeRef.current / (rect.width || sizeRef.current);
+    const nx = (e.clientX - rect.left) * scale;
+    const ny = (e.clientY - rect.top) * scale;
     const prev = pointerRef.current;
     const vel = prev.active ? Math.hypot(nx - prev.x, ny - prev.y) : 0;
     pointerRef.current = {
@@ -358,17 +365,18 @@ export default function ParticlePortrait() {
 
   const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
+    const scale = sizeRef.current / (rect.width || sizeRef.current);
     shockwavesRef.current.push({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: (e.clientX - rect.left) * scale,
+      y: (e.clientY - rect.top) * scale,
       radius: 0,
-      maxRadius: rect.width * 0.72,
+      maxRadius: sizeRef.current * 0.72,
       strength: 18,
     });
   };
 
   return (
-    <div className="group relative flex flex-col items-center justify-center">
+    <div className="group relative flex w-full max-w-full flex-col items-center justify-center">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,var(--hero-halo)_0%,transparent_66%)] blur-2xl"
@@ -381,13 +389,13 @@ export default function ParticlePortrait() {
         onClick={handleClick}
         aria-label="Interactive monochrome particle portrait"
         data-cursor="pointer"
-        className={`relative z-10 touch-none transition-opacity duration-500 ${
+        className={`relative z-10 max-w-full touch-none transition-opacity duration-500 ${
           ready ? "opacity-100" : "opacity-0"
         }`}
       />
 
-      <div className="relative z-20 mt-2 flex items-center gap-2 opacity-65 transition-opacity duration-300 group-hover:opacity-100">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+      <div className="relative z-20 mt-2 flex max-w-full items-center justify-center gap-2 px-4 text-center opacity-65 transition-opacity duration-300 group-hover:opacity-100">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
           {HERO_COPY.interactionHint[lang]}
         </span>
       </div>
