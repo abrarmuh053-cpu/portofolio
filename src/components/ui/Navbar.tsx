@@ -106,7 +106,7 @@ export default function Navbar({
           {/* Theme Toggle */}
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e)}
             aria-label={theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
             title={theme === "dark" ? "Mode Terang" : "Mode Gelap"}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
@@ -154,7 +154,7 @@ export default function Navbar({
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e)}
             aria-label={theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-mid)] text-[var(--text-primary)]"
           >

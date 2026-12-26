@@ -86,7 +86,7 @@ export default function CertificatesSection() {
   const single = CERTIFICATES[0];
 
   return (
-    <section className="border-t border-[var(--border-hairline)] bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-28">
+    <section className="section-divider bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-28">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12">
           <RevealEyebrow className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
@@ -122,6 +122,7 @@ export default function CertificatesSection() {
                 type="button"
                 onClick={() => setSelected(single)}
                 data-cursor="pointer"
+                data-cursor-label={lang === "id" ? "PERBESAR" : "ZOOM"}
                 className="relative z-10 text-left lg:col-span-6"
                 aria-label="Perbesar sertifikat"
               >
@@ -208,6 +209,7 @@ export default function CertificatesSection() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
                   data-cursor="pointer"
+                  data-cursor-label={lang === "id" ? "PERBESAR" : "ZOOM"}
                   className={`group flex flex-col overflow-hidden rounded-2xl border bg-[var(--bg-surface)] text-left transition-all duration-300 ${
                     isActive
                       ? "-translate-y-1.5 scale-[1.02] border-[var(--border-strong)] shadow-xl"

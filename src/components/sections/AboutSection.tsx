@@ -23,7 +23,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-32"
+      className="section-divider overflow-hidden bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">

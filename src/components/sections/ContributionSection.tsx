@@ -42,6 +42,43 @@ export default function ContributionSection() {
   const activeTotal = github?.total ?? null;
   const activeStreak = github?.longestStreak ?? null;
 
+  const insights = useMemo(() => {
+    if (!github || github.days.length === 0) return null;
+    const monthsId = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const monthsEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    let peak = github.days[0];
+    const monthTotals = new Map<string, number>();
+
+    for (const d of github.days) {
+      if (d.count > peak.count) peak = d;
+      const ym = d.date.slice(0, 7);
+      monthTotals.set(ym, (monthTotals.get(ym) ?? 0) + d.count);
+    }
+
+    let topYm = "";
+    let topVal = 0;
+    for (const [ym, val] of monthTotals.entries()) {
+      if (val > topVal) {
+        topVal = val;
+        topYm = ym;
+      }
+    }
+
+    const [py, pm, pd] = peak.date.split("-");
+    const peakLabel =
+      peak.count > 0
+        ? `${Number(pd)} ${(lang === "id" ? monthsId : monthsEn)[Math.max(0, Math.min(11, Number(pm) - 1))]} ${py} (${peak.count})`
+        : null;
+
+    let topMonthLabel: string | null = null;
+    if (topYm && topVal > 0) {
+      const [ty, tm] = topYm.split("-");
+      topMonthLabel = `${(lang === "id" ? monthsId : monthsEn)[Math.max(0, Math.min(11, Number(tm) - 1))]} ${ty} (${topVal})`;
+    }
+
+    return { peakLabel, topMonthLabel };
+  }, [github, lang]);
+
   const weeks = useMemo(() => {
     const cols: ContributionDay[][] = [];
     for (let i = 0; i < activeDays.length; i += 7) {
@@ -67,7 +104,7 @@ export default function ContributionSection() {
   return (
     <section
       ref={sectionRef}
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-28"
+      className="section-divider bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -148,11 +185,23 @@ export default function ContributionSection() {
           </AnimatePresence>
 
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-              {lang === "id"
-                ? "Arahkan kursor ke kotak aktivitas"
-                : "Hover over any activity cell"}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                {lang === "id"
+                  ? "Arahkan atau tap kotak aktivitas"
+                  : "Hover or tap any activity cell"}
+              </span>
+              {insights?.peakLabel && (
+                <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-badge)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                  {lang === "id" ? "Puncak:" : "Peak:"} {insights.peakLabel}
+                </span>
+              )}
+              {insights?.topMonthLabel && (
+                <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-badge)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                  {lang === "id" ? "Bulan teraktif:" : "Top month:"} {insights.topMonthLabel}
+                </span>
+              )}
+            </div>
             <a
               href={github?.profileUrl || `https://github.com/${PROFILE.githubUsername}`}
               target="_blank"
@@ -193,6 +242,7 @@ export default function ContributionSection() {
                       type="button"
                       onMouseEnter={(e) => handleCellEnter(day, e)}
                       onFocus={(e) => handleCellEnter(day, e)}
+                      onClick={(e) => handleCellEnter(day, e)}
                       aria-label={lang === "id" ? day.labelId : day.labelEn}
                       style={{ backgroundColor: LEVEL_COLORS[day.level] }}
                       className="h-3 w-3 rounded-[3px] transition-transform duration-150 hover:z-20 hover:scale-150 hover:ring-1 hover:ring-[var(--text-primary)] md:h-3.5 md:w-3.5"

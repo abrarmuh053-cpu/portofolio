@@ -10,6 +10,11 @@ export type Scene3DVariant =
 
 export type MockupType = "transit" | "academic" | "cosmic" | "portal" | "notes";
 
+export interface ProjectSlide {
+  url: string;
+  caption: Localized<string>;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -24,6 +29,7 @@ export interface ProjectItem {
   year: string;
   mockupType: MockupType;
   imageUrl?: string;
+  gallery?: ProjectSlide[];
   scene3dVariant: Scene3DVariant;
   demoUrl?: string;
   repoUrl?: string;
@@ -242,6 +248,36 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
     mockupType: "academic",
     imageUrl: "/projects/antrian-klinik.png",
+    gallery: [
+      {
+        url: "/projects/antrian-klinik.png",
+        caption: {
+          id: "Preview 4 Form GUI — Login, Dashboard, Data Pasien & Antrean",
+          en: "4 GUI Forms Preview — Login, Dashboard, Patients & Queue",
+        },
+      },
+      {
+        url: "/projects/antrian-klinik-class.png",
+        caption: {
+          id: "Class Diagram UML — Konsep PBO & Relasi Controller",
+          en: "UML Class Diagram — OOP Hierarchy & Controller Relations",
+        },
+      },
+      {
+        url: "/projects/antrian-klinik-usecase.png",
+        caption: {
+          id: "Use Case Diagram — Hak Akses Admin & Petugas",
+          en: "Use Case Diagram — Admin & Staff Role Permissions",
+        },
+      },
+      {
+        url: "/projects/antrian-klinik-mvc.png",
+        caption: {
+          id: "Struktur Package MVC NetBeans IDE (Java Swing + JDBC)",
+          en: "MVC Package Structure in NetBeans IDE (Java Swing + JDBC)",
+        },
+      },
+    ],
     scene3dVariant: "torusKnot",
     reportUrl: "/projects/laporan-antrian-klinik.docx",
     reportLabel: {

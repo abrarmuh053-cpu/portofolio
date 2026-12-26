@@ -110,6 +110,16 @@ export default function ContactSection({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCopyLink = () => {
+    const url = typeof window !== "undefined" ? window.location.origin : "";
+    if (url) navigator.clipboard?.writeText(url).catch(() => {});
+    onNotify(
+      lang === "id"
+        ? "Link portofolio disalin!"
+        : "Portfolio link copied!"
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
@@ -183,7 +193,7 @@ export default function ContactSection({
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-page)] pb-12 pt-28 transition-colors duration-300 md:pt-36"
+      className="section-divider relative overflow-hidden bg-[var(--bg-page)] pb-12 pt-28 transition-colors duration-300 md:pt-36"
     >
       <div
         aria-hidden
@@ -237,6 +247,7 @@ export default function ContactSection({
                       key={soc.label}
                       type="button"
                       onClick={handleCopyEmail}
+                      data-cursor-label={lang === "id" ? "SALIN" : "COPY"}
                       className="group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 text-left text-sm text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                     >
                       <span className="flex min-w-0 items-center gap-3">
@@ -431,13 +442,24 @@ export default function ContactSection({
               ? "Teknik Informatika FIKOM UMI"
               : "Informatics, FIKOM UMI"}
           </p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
-          >
-            {lang === "id" ? "Kembali ke atas" : "Back to top"}
-            <ArrowUp className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              data-cursor-label={lang === "id" ? "SALIN" : "COPY"}
+              className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-[var(--text-muted)] transition hover:text-[var(--text-primary)]"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              {lang === "id" ? "Salin Link" : "Copy URL"}
+            </button>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            >
+              {lang === "id" ? "Kembali ke atas" : "Back to top"}
+              <ArrowUp className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

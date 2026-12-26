@@ -19,7 +19,7 @@ export default function ProcessFaqSection() {
   return (
     <section
       id="faq"
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-32"
+      className="section-divider bg-[var(--bg-page)] py-24 transition-colors duration-300 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12">

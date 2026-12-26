@@ -228,12 +228,14 @@ export function SpotlightCard({
   tilt = false,
   onClick,
   asButton = false,
+  cursorLabel,
 }: {
   children: React.ReactNode;
   className?: string;
   tilt?: boolean;
   onClick?: () => void;
   asButton?: boolean;
+  cursorLabel?: string;
 }) {
   const ref = useRef<HTMLElement | null>(null);
   const [transform, setTransform] = useState(
@@ -272,6 +274,7 @@ export function SpotlightCard({
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         data-cursor="pointer"
+        data-cursor-label={cursorLabel}
         style={{
           transform: tilt ? transform : undefined,
           transition: tilt

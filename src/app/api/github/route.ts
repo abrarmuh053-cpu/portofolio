@@ -16,11 +16,24 @@ interface RawContribDay {
   level: 0 | 1 | 2 | 3 | 4;
 }
 
+interface RawRepo {
+  name?: string;
+  description?: string | null;
+  html_url?: string;
+  homepage?: string | null;
+  language?: string | null;
+  stargazers_count?: number;
+  pushed_at?: string;
+  updated_at?: string;
+  archived?: boolean;
+  fork?: boolean;
+}
+
 export async function GET() {
   const username = process.env.GITHUB_USERNAME?.trim() || "abrarmuh053-cpu";
 
   try {
-    const [userRes, contribRes] = await Promise.all([
+    const [userRes, contribRes, reposRes] = await Promise.all([
       fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
         headers: {
           "User-Agent": "muh-abrar-portfolio",
@@ -35,6 +48,16 @@ export async function GET() {
           cache: "no-store",
         }
       ),
+      fetch(
+        `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=pushed&per_page=20&type=owner`,
+        {
+          headers: {
+            "User-Agent": "muh-abrar-portfolio",
+            Accept: "application/vnd.github+json",
+          },
+          cache: "no-store",
+        }
+      ).catch(() => null),
     ]);
 
     if (!userRes.ok || !contribRes.ok) {
@@ -55,6 +78,45 @@ export async function GET() {
       total?: { lastYear?: number };
       contributions?: RawContribDay[];
     };
+
+    let repos: Array<{
+      name: string;
+      description: string;
+      htmlUrl: string;
+      homepage: string;
+      language: string;
+      stars: number;
+      updatedAt: string;
+    }> = [];
+
+    if (reposRes && reposRes.ok) {
+      const rawRepos = (await reposRes.json()) as unknown;
+      if (Array.isArray(rawRepos)) {
+        repos = (rawRepos as RawRepo[])
+          .filter((r) => r.name && r.html_url && !r.archived)
+          .sort((a, b) => {
+            const ta = Date.parse(a.pushed_at || a.updated_at || "") || 0;
+            const tb = Date.parse(b.pushed_at || b.updated_at || "") || 0;
+            return tb - ta;
+          })
+          .map((r) => {
+            const rawHome = (r.homepage || "").trim();
+            const safeHome =
+              rawHome.startsWith("https://") || rawHome.startsWith("http://")
+                ? rawHome
+                : "";
+            return {
+              name: r.name || "",
+              description: (r.description || "").trim(),
+              htmlUrl: r.html_url || "",
+              homepage: safeHome,
+              language: (r.language || "").trim(),
+              stars: typeof r.stargazers_count === "number" ? r.stargazers_count : 0,
+              updatedAt: r.pushed_at || r.updated_at || "",
+            };
+          });
+      }
+    }
 
     const rawDays = Array.isArray(contribData.contributions)
       ? contribData.contributions.slice(-364)
@@ -111,7 +173,6 @@ export async function GET() {
       if (days[i].count > 0) {
         currentStreak++;
       } else if (i === days.length - 1) {
-        // Allow today to have 0 commits so active yesterday streak isn't zeroed prematurely
         continue;
       } else {
         break;
@@ -129,6 +190,7 @@ export async function GET() {
         longestStreak,
         currentStreak,
         days,
+        repos,
       },
       {
         headers: {

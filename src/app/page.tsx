@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import CustomCursor from "@/components/ui/CustomCursor";
 import CommandPalette from "@/components/ui/CommandPalette";
 import Toast from "@/components/ui/Toast";
+import ScrollToTopRing from "@/components/ui/ScrollToTopRing";
 import { ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import Navbar from "@/components/ui/Navbar";
 import HeroSection from "@/components/sections/HeroSection";
@@ -65,6 +66,7 @@ export default function HomePage() {
             onSelectProject={setSelectedProject}
             onNotify={notify}
           />
+          <ScrollToTopRing />
           <Toast message={toastMsg} />
         </div>
       </LanguageProvider>

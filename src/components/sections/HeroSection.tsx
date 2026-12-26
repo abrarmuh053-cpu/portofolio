@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import ParticlePortrait from "@/components/hero/ParticlePortrait";
 import { TechIcon } from "@/components/ui/BrandIcons";
@@ -24,6 +24,17 @@ const AmbientStars = dynamic(() => import("@/components/canvas/AmbientStars"), {
 export default function HeroSection() {
   const { lang } = useLanguage();
   const github = useGithubStats();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  // Exact 0 offset at scrollY = 0; subtle depth parallax as user scrolls out
+  const leftY = useTransform(scrollYProgress, [0, 1], [0, -44]);
+  const centerY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  const rightY = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
+
   const marqueeItems = [...TECH_STACK, ...TECH_STACK];
   const miniStats = [
     {
@@ -42,6 +53,7 @@ export default function HeroSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="top"
       className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[var(--bg-page)] pt-20 transition-colors duration-300"
     >
@@ -56,6 +68,7 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, x: -28 }}
           animate={{ opacity: 1, x: 0 }}
+          style={{ y: leftY, opacity: contentOpacity }}
           transition={{ duration: 0.72, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="order-2 flex flex-col items-center text-center lg:order-1 lg:col-span-3 lg:items-start lg:text-left"
         >
@@ -92,6 +105,7 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
+          style={{ y: centerY }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="order-1 flex items-center justify-center lg:order-2 lg:col-span-6"
         >
@@ -102,6 +116,7 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, x: 28 }}
           animate={{ opacity: 1, x: 0 }}
+          style={{ y: rightY, opacity: contentOpacity }}
           transition={{ duration: 0.72, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
           className="order-3 flex flex-col items-center text-center lg:col-span-3 lg:items-start lg:text-left"
         >

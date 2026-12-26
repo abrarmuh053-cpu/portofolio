@@ -2,16 +2,16 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, FolderGit2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import ProjectMockup from "@/components/ui/ProjectMockup";
+import GithubReposPanel from "@/components/sections/GithubReposPanel";
 import {
   MaskedHeadline,
   RevealEyebrow,
   SpotlightCard,
 } from "@/components/ui/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
-import { useGithubStats } from "@/hooks/useGithubStats";
-import { PROFILE, PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 
 type FilterKey = "all" | "web" | "desktop";
 
@@ -53,6 +53,7 @@ function EditorialProjectRow({
       <SpotlightCard
         asButton
         tilt
+        cursorLabel={lang === "id" ? "LIHAT" : "VIEW"}
         onClick={onSelect}
         className="group grid w-full grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-mid)] bg-[var(--bg-surface)] transition hover:border-[var(--border-strong)] lg:grid-cols-12"
       >
@@ -125,7 +126,6 @@ export default function ProjectsSection({
   onSelectProject: (project: ProjectItem) => void;
 }) {
   const { lang } = useLanguage();
-  const github = useGithubStats();
   const [filter, setFilter] = useState<FilterKey>("all");
 
   const filtered = useMemo(
@@ -239,6 +239,7 @@ export default function ProjectsSection({
                     <SpotlightCard
                       asButton
                       tilt
+                      cursorLabel={lang === "id" ? "LIHAT" : "VIEW"}
                       onClick={() => onSelectProject(project)}
                       className="group flex w-full flex-col overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
                     >
@@ -298,34 +299,7 @@ export default function ProjectsSection({
           )}
         </AnimatePresence>
 
-        {/* Honest, expandable slot for upcoming real projects */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-[var(--border-mid)] bg-[var(--bg-surface-alt)] px-6 py-5 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-mid)] bg-[var(--bg-badge)] text-[var(--text-secondary)]">
-              <FolderGit2 className="h-4 w-4" />
-            </span>
-            <p className="text-sm text-[var(--text-muted)]">
-              {lang === "id"
-                ? "Karya berikutnya akan ditambahkan di sini seiring proyek baru selesai."
-                : "Upcoming projects will be added here as new builds ship."}
-            </p>
-          </div>
-          <a
-            href={github?.profileUrl || `https://github.com/${PROFILE.githubUsername}`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] px-4 py-2 font-mono text-[11px] text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
-          >
-            {lang === "id"
-              ? github
-                ? `Lihat ${github.publicRepos} repo di GitHub (@${PROFILE.githubUsername})`
-                : `Lihat semua repo di GitHub (@${PROFILE.githubUsername})`
-              : github
-                ? `View ${github.publicRepos} repos on GitHub (@${PROFILE.githubUsername})`
-                : `View all repos on GitHub (@${PROFILE.githubUsername})`}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
+        <GithubReposPanel />
       </div>
     </section>
   );

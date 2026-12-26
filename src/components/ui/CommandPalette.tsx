@@ -178,6 +178,22 @@ export default function CommandPalette({
           onClose();
         },
       },
+      {
+        id: "act-share",
+        group: actGroup,
+        label: lang === "id" ? "Salin Link Portofolio" : "Copy Portfolio URL",
+        icon: <Copy className="h-3.5 w-3.5" />,
+        action: () => {
+          const url = typeof window !== "undefined" ? window.location.origin : "";
+          if (url) navigator.clipboard?.writeText(url).catch(() => {});
+          onNotify(
+            lang === "id"
+              ? "Link portofolio disalin!"
+              : "Portfolio link copied!"
+          );
+          onClose();
+        },
+      },
     ];
 
     const q = query.trim().toLowerCase();

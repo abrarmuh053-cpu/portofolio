@@ -3,6 +3,16 @@
 import { useEffect, useState } from "react";
 import type { ContributionDay } from "@/data/portfolio";
 
+export interface GithubRepoItem {
+  name: string;
+  description: string;
+  htmlUrl: string;
+  homepage: string;
+  language: string;
+  stars: number;
+  updatedAt: string;
+}
+
 export interface GithubLiveStats {
   ok: true;
   username: string;
@@ -13,6 +23,7 @@ export interface GithubLiveStats {
   longestStreak: number;
   currentStreak: number;
   days: ContributionDay[];
+  repos?: GithubRepoItem[];
 }
 
 let cachedPromise: Promise<GithubLiveStats | null> | null = null;
