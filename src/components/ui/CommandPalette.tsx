@@ -11,9 +11,13 @@ import {
   Moon,
   Search,
   Sun,
+  Terminal,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSound } from "@/context/SoundContext";
 import { useTheme } from "@/context/ThemeContext";
 import {
   NAV_LINKS,
@@ -35,17 +39,20 @@ export default function CommandPalette({
   open,
   onClose,
   onToggleOpen,
+  onOpenTerminal,
   onSelectProject,
   onNotify,
 }: {
   open: boolean;
   onClose: () => void;
   onToggleOpen: () => void;
+  onOpenTerminal?: () => void;
   onSelectProject: (project: ProjectItem) => void;
   onNotify: (msg: string) => void;
 }) {
   const { lang, toggleLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { enabled: soundOn, toggleSound } = useSound();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -120,6 +127,51 @@ export default function CommandPalette({
           onClose();
         },
       })),
+      ...(onOpenTerminal
+        ? [
+            {
+              id: "act-terminal",
+              group: actGroup,
+              label: lang === "id" ? "Buka Terminal Interaktif" : "Open Interactive Terminal",
+              hint: ">_",
+              icon: <Terminal className="h-3.5 w-3.5" />,
+              action: () => {
+                onClose();
+                onOpenTerminal();
+              },
+            },
+          ]
+        : []),
+      {
+        id: "act-sound",
+        group: actGroup,
+        label: soundOn
+          ? lang === "id"
+            ? "Matikan Efek Suara Mikro"
+            : "Mute Tactile UI Audio"
+          : lang === "id"
+            ? "Aktifkan Efek Suara Mikro"
+            : "Enable Tactile UI Audio",
+        hint: soundOn ? "ON" : "OFF",
+        icon: soundOn ? (
+          <Volume2 className="h-3.5 w-3.5" />
+        ) : (
+          <VolumeX className="h-3.5 w-3.5" />
+        ),
+        action: () => {
+          toggleSound();
+          onNotify(
+            soundOn
+              ? lang === "id"
+                ? "Efek suara dimatikan"
+                : "UI audio muted"
+              : lang === "id"
+                ? "Efek suara diaktifkan"
+                : "UI audio enabled"
+          );
+          onClose();
+        },
+      },
       {
         id: "act-theme",
         group: actGroup,
@@ -224,7 +276,7 @@ export default function CommandPalette({
         i.group.toLowerCase().includes(q) ||
         (i.hint && i.hint.toLowerCase().includes(q))
     );
-  }, [lang, onClose, onNotify, onSelectProject, query, theme, toggleLang, toggleTheme]);
+  }, [lang, onClose, onNotify, onOpenTerminal, onSelectProject, query, soundOn, theme, toggleLang, toggleSound, toggleTheme]);
 
   useEffect(() => {
     setActiveIndex(0);

@@ -1,20 +1,24 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, Terminal, Volume2, VolumeX, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Magnetic } from "@/components/ui/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSound } from "@/context/SoundContext";
 import { useTheme } from "@/context/ThemeContext";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
 export default function Navbar({
   onOpenCommand,
+  onOpenTerminal,
 }: {
   onOpenCommand: () => void;
+  onOpenTerminal?: () => void;
 }) {
   const { lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { enabled: soundOn, toggleSound } = useSound();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
@@ -103,6 +107,34 @@ export default function Navbar({
             <span>⌘K</span>
           </button>
 
+          {/* Terminal Trigger */}
+          {onOpenTerminal && (
+            <button
+              type="button"
+              onClick={onOpenTerminal}
+              aria-label="Open interactive terminal"
+              title="Terminal (Ctrl+`)"
+              className="hidden h-8 w-8 items-center justify-center rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] lg:inline-flex"
+            >
+              <Terminal className="h-3.5 w-3.5" />
+            </button>
+          )}
+
+          {/* Tactile Audio Toggle (Default OFF) */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundOn ? "Matikan efek suara" : "Aktifkan efek suara"}
+            title={soundOn ? "Efek Suara: ON" : "Efek Suara: OFF"}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-mid)] bg-[var(--bg-badge)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            {soundOn ? (
+              <Volume2 className="h-3.5 w-3.5" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" />
+            )}
+          </button>
+
           {/* Theme Toggle */}
           <button
             type="button"
@@ -152,6 +184,16 @@ export default function Navbar({
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden">
+          {onOpenTerminal && (
+            <button
+              type="button"
+              onClick={onOpenTerminal}
+              aria-label="Open terminal"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-mid)] text-[var(--text-primary)]"
+            >
+              <Terminal className="h-4 w-4" />
+            </button>
+          )}
           <button
             type="button"
             onClick={(e) => toggleTheme(e)}

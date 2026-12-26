@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -337,6 +338,14 @@ export default function ProjectModal({
                         GitHub
                       </a>
                     )}
+                    <Link
+                      href={`/work/${project.slug}`}
+                      onClick={onClose}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    >
+                      {lang === "id" ? "Halaman Penuh" : "Full Case Study"}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </div>
               </div>
